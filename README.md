@@ -21,7 +21,7 @@ La investigación utiliza registros de accidentes de tránsito ocurridos en Bras
 
 `accidents_2017_to_2023_english.csv`
 
-Los datos corresponden a registros de accidentes de tránsito de la Policía Rodoviária Federal (PRF) de Brasil.
+El archivo puede descargarse del conjunto [Car Accidents in Brazil (2017–2023), publicado por mlippo en Kaggle](https://www.kaggle.com/datasets/mlippo/car-accidents-in-brazil-2017-2023). La publicación se basa en registros de accidentes de tránsito de la Polícia Rodoviária Federal (PRF) de Brasil. El CSV no está incluido en este repositorio; para reproducir los cuadernos se debe descargar de esa fuente y ajustar su ruta local.
 
 El conjunto de datos incluye información relacionada con:
 
@@ -71,6 +71,10 @@ Incluye:
 * Generación y visualización de matrices de confusión.
 * Análisis de importancia de variables mediante SHAP.
 * Visualizaciones estadísticas y geográficas.
+
+**requirements.txt**
+
+Versiones registradas de las bibliotecas principales y de las herramientas para ejecutar los cuadernos.
 
 ## 4. Tecnologías utilizadas
 
@@ -124,15 +128,31 @@ Aplicación de SHAP para identificar las variables que influyen en las prediccio
 
 ## 6. Requisitos para la ejecución
 
-Para ejecutar los cuadernos se requiere una instalación de Python compatible con las bibliotecas utilizadas y un entorno Jupyter Notebook.
+Las versiones registradas por los autores en su entorno de Jupyter son las siguientes:
 
-Las dependencias principales pueden instalarse mediante el siguiente comando:
+| Componente | Versión |
+| --- | --- |
+| Sistema operativo | Windows 11 (compilación 10.0.26300) |
+| Python | 3.13.9 |
+| pandas | 2.3.3 |
+| NumPy | 2.3.5 |
+| scikit-learn | 1.7.2 |
+| XGBoost | 3.2.0 |
+| LightGBM | 4.6.0 |
+| SHAP | 0.51.0 |
+| Matplotlib | 3.10.6 |
+| seaborn | 0.13.2 |
+| Folium | 0.20.0 |
+| Jupyter Notebook | 7.4.5 |
+| ipykernel | 6.31.0 |
+
+Con Python 3.13.9 instalado, se pueden instalar las versiones registradas mediante:
 
 ```bash
-pip install notebook pandas numpy scikit-learn xgboost lightgbm shap matplotlib seaborn folium
+python -m pip install -r requirements.txt
 ```
 
-También es necesario disponer del conjunto de datos utilizado durante la investigación.
+El archivo `requirements.txt` fija las dependencias principales registradas en el entorno consultado. También es necesario disponer del CSV descrito en la sección 2.
 
 ## 7. Instrucciones de ejecución
 
@@ -142,11 +162,11 @@ Clonar o descargar el repositorio desde GitHub.
 
 **Paso 2. Instalar las dependencias**
 
-Instalar las bibliotecas indicadas en la sección de requisitos.
+Instalar Python 3.13.9 y ejecutar el comando de la sección 6 desde la carpeta del repositorio.
 
 **Paso 3. Preparar el conjunto de datos**
 
-Disponer del archivo:
+Descargar de [Kaggle](https://www.kaggle.com/datasets/mlippo/car-accidents-in-brazil-2017-2023) el archivo:
 
 `accidents_2017_to_2023_english.csv`
 
@@ -157,7 +177,7 @@ Los notebooks originales utilizan una ruta local de Windows para cargar este arc
 Ejecutar el siguiente comando:
 
 ```bash
-jupyter notebook
+python -m notebook
 ```
 
 **Paso 5. Abrir los cuadernos**
@@ -193,11 +213,9 @@ Estos resultados permiten comparar el comportamiento de XGBoost y LightGBM y exa
 
 Los cuadernos contienen pruebas exploratorias, simulaciones y experimentos utilizados durante el desarrollo de la investigación.
 
-Para reproducir los resultados es necesario utilizar el mismo conjunto de datos, conservar las configuraciones de entrenamiento y respetar los procedimientos de preprocesamiento y evaluación implementados.
+Para reproducir los resultados es necesario utilizar el mismo conjunto de datos, conservar las configuraciones de entrenamiento y respetar los procedimientos de preprocesamiento y evaluación implementados. Las versiones de las dependencias principales registradas en el entorno consultado se indican en la sección 6 y en `requirements.txt`.
 
-Las versiones exactas de las bibliotecas no se encuentran documentadas de manera completa en los cuadernos proporcionados.
-
-Por este motivo, la reproducción exacta de todos los resultados no está garantizada en entornos con versiones diferentes de las dependencias.
+El registro de versiones describe el entorno consultado, pero no verifica retrospectivamente que todos los experimentos exploratorios hayan sido ejecutados con esas mismas versiones. La reproducción numérica exacta puede depender también de las semillas, la generación de observaciones negativas, la partición de datos, el orden de ejecución de las celdas y las versiones de dependencias indirectas.
 
 ## 10. Finalidad académica
 
